@@ -1,0 +1,710 @@
+diff --git a/go.mod b/go.mod
+index 88fe53d..4cf8e33 100644
+--- a/go.mod
++++ b/go.mod
+@@ -5,10 +5,10 @@ go 1.26.0
+ require (
+ 	github.com/gen2brain/heic v0.7.2
+ 	github.com/gen2brain/webp v0.6.4
++	github.com/go-webauthn/webauthn v0.18.2
+ 	github.com/microcosm-cc/bluemonday v1.0.27
+-	github.com/shirou/gopsutil/v4 v4.26.11
+ 	github.com/yuin/goldmark v1.7.13
+-	golang.org/x/crypto v0.41.0
++	golang.org/x/crypto v0.57.0
+ 	golang.org/x/image v0.31.0
+ 	modernc.org/sqlite v1.64.0
+ )
+@@ -17,19 +17,21 @@ require (
+ 	github.com/aymerick/douceur v0.2.0 // indirect
+ 	github.com/dustin/go-humanize v1.1.0 // indirect
+ 	github.com/ebitengine/purego v0.11.3 // indirect
+-	github.com/go-ole/go-ole v1.2.6 // indirect
++	github.com/fxamacker/cbor/v2 v2.9.4 // indirect
++	github.com/go-viper/mapstructure/v2 v2.5.0 // indirect
++	github.com/go-webauthn/x v0.3.1 // indirect
++	github.com/golang-jwt/jwt/v5 v5.3.1 // indirect
++	github.com/google/go-tpm v0.9.8 // indirect
+ 	github.com/google/uuid v1.6.0 // indirect
+ 	github.com/gorilla/css v1.0.1 // indirect
+-	github.com/lufia/plan9stats v0.0.0-20211012122336-39d0f177ccd0 // indirect
+ 	github.com/mattn/go-isatty v0.0.24 // indirect
+ 	github.com/ncruces/go-strftime v1.1.0 // indirect
+-	github.com/power-devops/perfstat v0.0.0-20260916203055-22a1a467d9f0 // indirect
++	github.com/philhofer/fwd v1.2.0 // indirect
+ 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
+ 	github.com/tetratelabs/wazero v1.12.0 // indirect
+-	github.com/tklauser/go-sysconf v0.4.0 // indirect
+-	github.com/tklauser/numcpus v0.12.0 // indirect
+-	github.com/yusufpapurcu/wmi v1.2.4 // indirect
+-	golang.org/x/net v0.42.0 // indirect
++	github.com/tinylib/msgp v1.6.4 // indirect
++	github.com/x448/float16 v0.8.4 // indirect
++	golang.org/x/net v0.58.0 // indirect
+ 	golang.org/x/sys v0.50.0 // indirect
+ 	modernc.org/libc v1.80.1 // indirect
+ 	modernc.org/mathutil v1.7.1 // indirect
+diff --git a/go.sum b/go.sum
+index c7857ec..7fa9d11 100644
+--- a/go.sum
++++ b/go.sum
+@@ -4,15 +4,24 @@ github.com/dustin/go-humanize v1.1.0 h1:dbKTrvD0klcbBV/h4AWJdMuZogJACoMlvWIWZ5b2
+ github.com/dustin/go-humanize v1.1.0/go.mod h1:hc1CvRkJMsgxqjmjMQF3QNRAZBwY8AXBAzKYoSX9sFI=
+ github.com/ebitengine/purego v0.11.3 h1:OB+JLpdm7ioymhyA+6s5kbb/uOuYycAgL8NNTFc5MLg=
+ github.com/ebitengine/purego v0.11.3/go.mod h1:DCHPP08djqhNSoTfImcnHYQRZmd0qhakvrozqaEYhGQ=
++github.com/fxamacker/cbor/v2 v2.9.4 h1:xwjVlxEMR3S605oUlgBjKLTTeGFciYPGYCtF/35LKGo=
++github.com/fxamacker/cbor/v2 v2.9.4/go.mod h1:vM4b+DJCtHn+zz7h3FFp/hDAI9WNWCsZj23V5ytsSxQ=
+ github.com/gen2brain/heic v0.7.2 h1:iRJhkj0DQ9MAiIInH8o6ygy6E+KNfdIWNAZfxRxbPGM=
+ github.com/gen2brain/heic v0.7.2/go.mod h1:ja42wMJc4fpnKsfdUJxeZa2YqqRnes1wS0xqs5+8o5w=
+ github.com/gen2brain/webp v0.6.4 h1:SUDdmxADOAiPQ+5ylNmuHhuYf2dOi0KgKZHL5vpVCNU=
+ github.com/gen2brain/webp v0.6.4/go.mod h1:iGWMaCSw7t3I/Cv9llzEKmpnR36S8lS8VL/ZVjxU0JE=
+-github.com/go-ole/go-ole v1.2.6 h1:/Fpf6oFPoeFik9ty7siob0G6Ke8QvQEuVcuChpwXzpY=
+-github.com/go-ole/go-ole v1.2.6/go.mod h1:pprOEPIfldk/42T2oK7lQ4v4JSDwmV0As9GaiUsvbm0=
+-github.com/google/go-cmp v0.5.6/go.mod h1:v8dTdLbMG2kIc/vJvl+f65V22dbkXbowE6jgT/gNBxE=
+-github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=
+-github.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=
++github.com/go-viper/mapstructure/v2 v2.5.0 h1:vM5IJoUAy3d7zRSVtIwQgBj7BiWtMPfmPEgAXnvj1Ro=
++github.com/go-viper/mapstructure/v2 v2.5.0/go.mod h1:oJDH3BJKyqBA2TXFhDsKDGDTlndYOZ6rGS0BRZIxGhM=
++github.com/go-webauthn/webauthn v0.18.2 h1:0BeftmEHU7i3Dv0VFwBtidy/ba37Vcdjvqst9EYu8Sk=
++github.com/go-webauthn/webauthn v0.18.2/go.mod h1:hEXaOuLxvZ3zG9miZe3ehlyeVso9AtklXG+kTn36k+A=
++github.com/go-webauthn/x v0.3.1 h1:1ff37z3XfmTTomkhlURgGizLIDyOvPgTt2t9nlzKLRo=
++github.com/go-webauthn/x v0.3.1/go.mod h1:ZInxAynYXfBPvvm5gzKZ7geBlL23K71xASMgohHl/Rg=
++github.com/golang-jwt/jwt/v5 v5.3.1 h1:kYf81DTWFe7t+1VvL7eS+jKFVWaUnK9cB1qbwn63YCY=
++github.com/golang-jwt/jwt/v5 v5.3.1/go.mod h1:fxCRLWMO43lRc8nhHWY6LGqRcf+1gQWArsqaEUEa5bE=
++github.com/google/go-tpm v0.9.8 h1:slArAR9Ft+1ybZu0lBwpSmpwhRXaa85hWtMinMyRAWo=
++github.com/google/go-tpm v0.9.8/go.mod h1:h9jEsEECg7gtLis0upRBQU+GhYVH6jMjrFxI8u6bVUY=
++github.com/google/go-tpm-tools v0.3.13-0.20230620182252-4639ecce2aba h1:qJEJcuLzH5KDR0gKc0zcktin6KSAwL7+jWKBYceddTc=
++github.com/google/go-tpm-tools v0.3.13-0.20230620182252-4639ecce2aba/go.mod h1:EFYHy8/1y2KfgTAsx7Luu7NGhoxtuVHnNo8jE7FikKc=
+ github.com/google/pprof v0.0.0-20261016150608-1facf8f91b50 h1:PlNWJRxu5APSV0pWqfIsZ0qt9OOGHSWfZQ4zvx+WgWs=
+ github.com/google/pprof v0.0.0-20261016150608-1facf8f91b50/go.mod h1:yUo1AMMpsPIDFGuwDK8nLcf8+vvAd5l2O6JDZ6hpwrM=
+ github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
+@@ -21,51 +30,44 @@ github.com/gorilla/css v1.0.1 h1:ntNaBIghp6JmvWnxbZKANoLyuXTPZ4cAMlo6RyhlbO8=
+ github.com/gorilla/css v1.0.1/go.mod h1:BvnYkspnSzMmwRK+b8/xgNPLiIuNZr6vbZBTPQ2A3b0=
+ github.com/hashicorp/golang-lru/v2 v2.0.7 h1:a+bsQ5rvGLjzHuww6tVxozPZFVghXaHOwFs4luLUK2k=
+ github.com/hashicorp/golang-lru/v2 v2.0.7/go.mod h1:QeFd9opnmA6QUJc5vARoKUSoFhyfM2/ZepoAG6RGpeM=
+-github.com/lufia/plan9stats v0.0.0-20211012122336-39d0f177ccd0 h1:6E+4a0GO5zZEnZ81pIr0yLvtUWk2if982qA3F3QD6H4=
+-github.com/lufia/plan9stats v0.0.0-20211012122336-39d0f177ccd0/go.mod h1:zJYVVT2jmtg6P3p1VtQj7WsuWi/y4VnjVBn7F8KPB3I=
+ github.com/mattn/go-isatty v0.0.24 h1:tGZZoVgT/KiqK1c8ocVLeDS8BSWMRd47J3Lbz7vsReI=
+ github.com/mattn/go-isatty v0.0.24/go.mod h1:nMCL3Zebbrt45jsMDgnfIwz6ydEQApk5oEI3HqDio6A=
+ github.com/microcosm-cc/bluemonday v1.0.27 h1:MpEUotklkwCSLeH+Qdx1VJgNqLlpY2KXwXFM08ygZfk=
+ github.com/microcosm-cc/bluemonday v1.0.27/go.mod h1:jFi9vgW+H7c3V0lb6nR74Ib/DIB5OBs92Dimizgw2cA=
+ github.com/ncruces/go-strftime v1.1.0 h1:vtPmPWMkb539RGV9WpWT9EwJGvrOCKvMNI4obWL47Hk=
+ github.com/ncruces/go-strftime v1.1.0/go.mod h1:yVaq7iwCN09vHRrKBrrflXT0M9tTMG2KmZ9Fj7xeG/g=
+-github.com/power-devops/perfstat v0.0.0-20260916203055-22a1a467d9f0 h1:XA01Vk/wv9YikCi1V51yRzIHPMT5of9+cMpZoZvDn/M=
+-github.com/power-devops/perfstat v0.0.0-20260916203055-22a1a467d9f0/go.mod h1:OmDBASR4679mdNQnz2pUhc2G8CO2JrUAVFDRBDP/hJE=
++github.com/philhofer/fwd v1.2.0 h1:e6DnBTl7vGY+Gz322/ASL4Gyp1FspeMvx1RNDoToZuM=
++github.com/philhofer/fwd v1.2.0/go.mod h1:RqIHx9QI14HlwKwm98g9Re5prTQ6LdeRQn+gXJFxsJM=
+ github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec h1:W09IVJc94icq4NjY3clb7Lk8O1qJ8BdBEF8z0ibU0rE=
+ github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec/go.mod h1:qqbHyh8v60DhA7CoWK5oRCqLrMHRGoxYCSS9EjAz6Eo=
+-github.com/shirou/gopsutil/v4 v4.26.11 h1:o1ZqIGUDTc3L0t245IEnQI3Yso8EVFunN/Kb2DpqTsc=
+-github.com/shirou/gopsutil/v4 v4.26.11/go.mod h1:hBBe7kP+fLoN6mB78ZXDHZ2sYFI25yHyrErDVCvNb2M=
+ github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
+ github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
+ github.com/tetratelabs/wazero v1.12.0 h1:DuWcpNu/FzgEXgGBDp8J1Spc+CWOvvtvVyjKlaZopYU=
+ github.com/tetratelabs/wazero v1.12.0/go.mod h1:LvKtzl2RqO4gyF27BiXU+nKAjcV8f38U+kP/q2vgxh0=
+-github.com/tklauser/go-sysconf v0.4.0 h1:7H0uAN+7RkwWRaxhYXDLqa5V3LPrJeV8wmD9dRUgPQU=
+-github.com/tklauser/go-sysconf v0.4.0/go.mod h1:8mTNWyog7H+MpKijp4VmKJAd2bbYQ2zuUwkYRbUArPI=
+-github.com/tklauser/numcpus v0.12.0 h1:NR85qdvHA9pFse3x3weVZ0r0ST8R6l5RHbZrlRaqob4=
+-github.com/tklauser/numcpus v0.12.0/go.mod h1:ABHeXzJnr/qqwguhClkZKT1/8VABcYrsyUiUGobwWJg=
++github.com/tinylib/msgp v1.6.4 h1:mOwYbyYDLPj35mkA2BjjYejgJk9BuHxDdvRnb6v2ZcQ=
++github.com/tinylib/msgp v1.6.4/go.mod h1:RSp0LW9oSxFut3KzESt5Voq4GVWyS+PSulT77roAqEA=
++github.com/x448/float16 v0.8.4 h1:qLwI1I70+NjRFUR3zs1JPUCgaCXSh3SW62uAKT1mSBM=
++github.com/x448/float16 v0.8.4/go.mod h1:14CWIYCyZA/cWjXOioeEpHeN/83MdbZDRQHoFcYsOfg=
+ github.com/yuin/goldmark v1.7.13 h1:GPddIs617DnBLFFVJFgpo1aBfe/4xcvMc3SB5t/D0pA=
+ github.com/yuin/goldmark v1.7.13/go.mod h1:ip/1k0VRfGynBgxOz0yCqHrbZXhcjxyuS66Brc7iBKg=
+-github.com/yusufpapurcu/wmi v1.2.4 h1:zFUKzehAFReQwLys1b/iSMl+JQGSCSjtVqQn9bBrPo0=
+-github.com/yusufpapurcu/wmi v1.2.4/go.mod h1:SBZ9tNy3G9/m5Oi98Zks0QjeHVDvuK0qfxQmPyzfmi0=
++go.uber.org/mock v0.6.0 h1:hyF9dfmbgIX5EfOdasqLsWD6xqpNZlXblLB/Dbnwv3Y=
++go.uber.org/mock v0.6.0/go.mod h1:KiVJ4BqZJaMj4svdfmHM0AUx4NJYO8ZNpPnZn1Z+BBU=
+ go.yaml.in/yaml/v3 v3.0.5 h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=
+ go.yaml.in/yaml/v3 v3.0.5/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
+-golang.org/x/crypto v0.41.0 h1:WKYxWedPGCTVVl5+WHSSrOBT0O8lx32+zxmHxijgXp4=
+-golang.org/x/crypto v0.41.0/go.mod h1:pO5AFd7FA68rFak7rOAGVuygIISepHftHnr8dr6+sUc=
++golang.org/x/crypto v0.57.0 h1:3ZVCjf8Ggz7zneR/EHRVx68Ctf+2pmIMP2UFhh9cC6M=
++golang.org/x/crypto v0.57.0/go.mod h1:Fdz0i5U6CoizGwLda9DttjSk6qlZo25zYNtR+ycvuZA=
+ golang.org/x/image v0.31.0 h1:mLChjE2MV6g1S7oqbXC0/UcKijjm5fnJLUYKIYrLESA=
+ golang.org/x/image v0.31.0/go.mod h1:R9ec5Lcp96v9FTF+ajwaH3uGxPH4fKfHHAVbUILxghA=
+ golang.org/x/mod v0.42.0 h1:ICeL3t2L30ljSPHHxDnR4fqVcBt/zR2zJAb9juavmQg=
+ golang.org/x/mod v0.42.0/go.mod h1:u5fzIrRInkL8MaO1cbRkUHT64v303YIT5KEqpNr7jRs=
+-golang.org/x/net v0.42.0 h1:jzkYrhi3YQWD6MLBJcsklgQsoAcw89EcZbJw8Z614hs=
+-golang.org/x/net v0.42.0/go.mod h1:FF1RA5d3u7nAYA4z2TkclSCKh68eSXtiFwcWQpPXdt8=
++golang.org/x/net v0.58.0 h1:ynWG7rqYi4ccpTEuPZ2QGWHktVEM9DMCj9yzDE0Q7To=
++golang.org/x/net v0.58.0/go.mod h1:YwCddHnFlT7eLQqVprV19OnhLGtc5xOKgE0RyqgfWAU=
+ golang.org/x/sync v0.24.0 h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
+ golang.org/x/sync v0.24.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
+-golang.org/x/sys v0.0.0-20190916202348-b4ddaad3f8a3/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
+-golang.org/x/sys v0.0.0-20201204225414-ed752295db88/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
+ golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
+ golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+ golang.org/x/tools v0.52.0 h1:ryxg4U63oaUYk7uOLTF37n43f4qgtGvqV4Ioit1BaEs=
+ golang.org/x/tools v0.52.0/go.mod h1:ItcP5UNaVGG+Yc4eIYmaFLNJ4soEopkx5Y2d4lcEurs=
+-golang.org/x/xerrors v0.0.0-20191204190536-9bdfabe68543/go.mod h1:I/5z698sn9Ka8TeJc9MKroUUfqBBauWjQqLJ2OPfmY0=
+ modernc.org/cc/v4 v4.30.6-0.20261101114202-1b9d1a076f6b h1:WE5SLOURcNd8s6uPR/n4WV4weQxxYKi5OpEZkfNVvdE=
+ modernc.org/cc/v4 v4.30.6-0.20261101114202-1b9d1a076f6b/go.mod h1:OnovgIhbbMXMu1aISnJ0wvVD1KnW+cAUJkIrAWh+kVI=
+ modernc.org/ccgo/v4 v4.38.1 h1:wdxJVBuFT8JufZnnQyS6Bbz3NOWhViD0xJOGR96Bpd4=
+diff --git a/internal/store/schema.sql b/internal/store/schema.sql
+index e874332..51c4e71 100644
+--- a/internal/store/schema.sql
++++ b/internal/store/schema.sql
+@@ -228,3 +228,14 @@ WHEN (SELECT COUNT(*) FROM users) >= 1
+ BEGIN
+     SELECT RAISE(ABORT, 'only one admin account is allowed');
+ END;
++
++-- 通行密钥（WebAuthn）凭据
++CREATE TABLE IF NOT EXISTS webauthn_credentials (
++    id          TEXT PRIMARY KEY,
++    user_id     INTEGER NOT NULL,
++    name        TEXT NOT NULL DEFAULT '',
++    credential  TEXT NOT NULL,
++    created_at  TEXT NOT NULL DEFAULT '',
++    last_used_at TEXT NOT NULL DEFAULT ''
++);
++CREATE INDEX IF NOT EXISTS idx_webauthn_credentials_user ON webauthn_credentials (user_id);
+diff --git a/internal/store/webauthn.go b/internal/store/webauthn.go
+new file mode 100644
+index 0000000..5c90c20
+--- /dev/null
++++ b/internal/store/webauthn.go
+@@ -0,0 +1,61 @@
++package store
++
++import "database/sql"
++
++// WebAuthnCredential 通行密钥凭据记录。
++type WebAuthnCredential struct {
++	ID             string // base64url 编码的凭据 ID
++	UserID         int64
++	Name           string
++	CredentialJSON string // go-webauthn Credential 的 JSON
++	CreatedAt      string
++	LastUsedAt     string
++}
++
++// WebAuthnCredentials 返回某个用户绑定的全部通行密钥。
++func (db *DB) WebAuthnCredentials(userID int64) ([]WebAuthnCredential, error) {
++	rows, err := db.sql.Query(`SELECT id,user_id,name,credential,created_at,last_used_at
++		FROM webauthn_credentials WHERE user_id=? ORDER BY created_at DESC, id DESC`, userID)
++	if err != nil {
++		return nil, err
++	}
++	defer func() { _ = rows.Close() }()
++	out := []WebAuthnCredential{}
++	for rows.Next() {
++		var c WebAuthnCredential
++		if err := rows.Scan(&c.ID, &c.UserID, &c.Name, &c.CredentialJSON, &c.CreatedAt, &c.LastUsedAt); err != nil {
++			return nil, err
++		}
++		out = append(out, c)
++	}
++	return out, rows.Err()
++}
++
++// SaveWebAuthnCredential 新增通行密钥。
++func (db *DB) SaveWebAuthnCredential(c *WebAuthnCredential) error {
++	if c.CreatedAt == "" {
++		c.CreatedAt = Now()
++	}
++	_, err := db.sql.Exec(`INSERT INTO webauthn_credentials(id,user_id,name,credential,created_at,last_used_at)
++		VALUES(?,?,?,?,?,?)`, c.ID, c.UserID, c.Name, c.CredentialJSON, c.CreatedAt, c.LastUsedAt)
++	return err
++}
++
++// UpdateWebAuthnCredential 更新凭据签名计数与最近使用时间。
++func (db *DB) UpdateWebAuthnCredential(id, credentialJSON, lastUsedAt string) error {
++	_, err := db.sql.Exec(`UPDATE webauthn_credentials SET credential=?, last_used_at=? WHERE id=?`,
++		credentialJSON, lastUsedAt, id)
++	return err
++}
++
++// DeleteWebAuthnCredential 删除指定用户的一条通行密钥。
++func (db *DB) DeleteWebAuthnCredential(id string, userID int64) error {
++	res, err := db.sql.Exec(`DELETE FROM webauthn_credentials WHERE id=? AND user_id=?`, id, userID)
++	if err != nil {
++		return err
++	}
++	if n, _ := res.RowsAffected(); n == 0 {
++		return sql.ErrNoRows
++	}
++	return nil
++}
+diff --git a/internal/web/auth_webauthn.go b/internal/web/auth_webauthn.go
+new file mode 100644
+index 0000000..0e8e8db
+--- /dev/null
++++ b/internal/web/auth_webauthn.go
+@@ -0,0 +1,448 @@
++package web
++
++import (
++	"bytes"
++	"encoding/base64"
++	"encoding/json"
++	"errors"
++	"fmt"
++	"io"
++	"log"
++	"net/http"
++	"net/url"
++	"os"
++	"strconv"
++	"strings"
++	"sync"
++	"time"
++
++	"github.com/go-webauthn/webauthn/protocol"
++	"github.com/go-webauthn/webauthn/webauthn"
++	"github.com/quvyn/blog/internal/auth"
++	"github.com/quvyn/blog/internal/setting"
++	"github.com/quvyn/blog/internal/store"
++	"github.com/quvyn/blog/internal/util"
++)
++
++// 通行密钥（WebAuthn）最小增量实现：
++//   - 仅新增 /api/webauthn/* 接口与 /.well-known/apple-app-site-association
++//   - 复用原有 qv_session Cookie、CSRF 与审计/限流机制
++//   - 依赖站点设置 site_url 指向 HTTPS 域名作为 RP ID 与 Origin
++//
++// 首次绑定需要在已登录会话下完成（沿用原有密码 + TOTP 登录），
++// 绑定后即可在 iOS 端用 ASAuthorization 原生通行密钥登录。
++
++const waFlowTTL = 5 * time.Minute
++
++type waFlow struct {
++	kind    string // register / login
++	userID  int64
++	session webauthn.SessionData
++	expires time.Time
++}
++
++var (
++	waFlowMu sync.Mutex
++	waFlows  = map[string]waFlow{}
++)
++
++func putWAFlow(kind string, userID int64, session *webauthn.SessionData) string {
++	flowID := auth.RandomToken(24)
++	now := time.Now()
++	waFlowMu.Lock()
++	for k, f := range waFlows {
++		if now.After(f.expires) {
++			delete(waFlows, k)
++		}
++	}
++	waFlows[flowID] = waFlow{kind: kind, userID: userID, session: *session, expires: now.Add(waFlowTTL)}
++	waFlowMu.Unlock()
++	return flowID
++}
++
++func takeWAFlow(flowID, kind string, userID int64) (webauthn.SessionData, bool) {
++	waFlowMu.Lock()
++	defer waFlowMu.Unlock()
++	f, ok := waFlows[flowID]
++	if !ok {
++		return webauthn.SessionData{}, false
++	}
++	delete(waFlows, flowID)
++	if f.kind != kind || f.userID != userID || time.Now().After(f.expires) {
++		return webauthn.SessionData{}, false
++	}
++	return f.session, true
++}
++
++// waUser 把后台管理员映射为 go-webauthn User。
++type waUser struct {
++	id          int64
++	username    string
++	displayName string
++	credentials []webauthn.Credential
++}
++
++func (u *waUser) WebAuthnID() []byte {
++	return []byte("blog-user-" + strconv.FormatInt(u.id, 10))
++}
++
++func (u *waUser) WebAuthnName() string { return u.username }
++
++func (u *waUser) WebAuthnDisplayName() string {
++	if u.displayName != "" {
++		return u.displayName
++	}
++	return u.username
++}
++
++func (u *waUser) WebAuthnCredentials() []webauthn.Credential { return u.credentials }
++
++func (s *Server) waLoadUser(user *store.User) (*waUser, error) {
++	records, err := s.DB.WebAuthnCredentials(user.ID)
++	if err != nil {
++		return nil, err
++	}
++	u := &waUser{id: user.ID, username: user.Username, displayName: user.Username}
++	for _, rec := range records {
++		var cred webauthn.Credential
++		if err := json.Unmarshal([]byte(rec.CredentialJSON), &cred); err != nil {
++			log.Printf("webauthn credential %s decode failed: %v", rec.ID, err)
++			continue
++		}
++		u.credentials = append(u.credentials, cred)
++	}
++	return u, nil
++}
++
++// webauthnRelyingParty 依据站点地址构造 WebAuthn 配置（HTTPS 域名即 RP ID）。
++func (s *Server) webauthnRelyingParty(r *http.Request) (*webauthn.WebAuthn, string, error) {
++	cfg := s.cfg(r)
++	raw := util.SiteURL(cfg["site_url"])
++	u, err := url.Parse(raw)
++	if err != nil || !strings.EqualFold(u.Scheme, "https") || u.Hostname() == "" {
++		return nil, "", errors.New("请先将站点地址设置为 HTTPS 域名（设置 → 站点信息 → 站点地址）")
++	}
++	rpID := strings.ToLower(u.Hostname())
++	origin := "https://" + strings.ToLower(u.Host)
++	origins := []string{origin}
++	// iOS 原生通行密钥的 clientDataJSON.origin 为 https://<rpId>（不含非默认端口）
++	canonicalOrigin := "https://" + rpID
++	if canonicalOrigin != origin {
++		origins = append(origins, canonicalOrigin)
++	}
++	wa, err := webauthn.New(&webauthn.Config{
++		RPID:          rpID,
++		RPDisplayName: util.ValueOr(cfg["site_name"], "Blog"),
++		RPOrigins:     origins,
++		AuthenticatorSelection: protocol.AuthenticatorSelection{
++			ResidentKey:      protocol.ResidentKeyRequirementPreferred,
++			UserVerification: protocol.VerificationPreferred,
++		},
++	})
++	if err != nil {
++		return nil, "", err
++	}
++	return wa, rpID, nil
++}
++
++// waCredentialRequest 取出封装里的 credential 字段，构造 go-webauthn 需要的 JSON 请求。
++func waCredentialRequest(r *http.Request, raw json.RawMessage) *http.Request {
++	req := r.Clone(r.Context())
++	req.Header = r.Header.Clone()
++	req.Header.Set("Content-Type", "application/json")
++	req.Body = io.NopCloser(bytes.NewReader(raw))
++	req.ContentLength = int64(len(raw))
++	return req
++}
++
++type waVerifyEnvelope struct {
++	FlowID     string          `json:"flow_id"`
++	Name       string          `json:"name"`
++	Credential json.RawMessage `json:"credential"`
++}
++
++func parseWAVerify(w http.ResponseWriter, r *http.Request) (*waVerifyEnvelope, bool) {
++	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
++	defer func() { _ = r.Body.Close() }()
++	var in waVerifyEnvelope
++	if err := json.NewDecoder(r.Body).Decode(&in); err != nil ||
++		strings.TrimSpace(in.FlowID) == "" || len(in.Credential) == 0 {
++		failJSON(w, http.StatusBadRequest, "参数错误")
++		return nil, false
++	}
++	return &in, true
++}
++
++// adminWebAuthnStatus 查询通行密钥能力（公开，不泄露凭据数量）。
++func (s *Server) adminWebAuthnStatus(w http.ResponseWriter, r *http.Request) {
++	_, rpID, err := s.webauthnRelyingParty(r)
++	if err != nil {
++		okJSON(w, map[string]any{"supported": false, "reason": err.Error()})
++		return
++	}
++	okJSON(w, map[string]any{"supported": true, "rp_id": rpID})
++}
++
++// adminWebAuthnRegisterOptions 开始绑定通行密钥（需要已登录 + CSRF）。
++func (s *Server) adminWebAuthnRegisterOptions(w http.ResponseWriter, r *http.Request) {
++	user, err := s.DB.User()
++	if err != nil {
++		failJSON(w, http.StatusInternalServerError, "账号读取失败")
++		return
++	}
++	wa, _, err := s.webauthnRelyingParty(r)
++	if err != nil {
++		failJSON(w, http.StatusBadRequest, err.Error())
++		return
++	}
++	waUser, err := s.waLoadUser(user)
++	if err != nil {
++		failJSON(w, http.StatusInternalServerError, "凭据读取失败")
++		return
++	}
++	exclude := make([]protocol.CredentialDescriptor, 0, len(waUser.credentials))
++	for i := range waUser.credentials {
++		exclude = append(exclude, waUser.credentials[i].Descriptor())
++	}
++	creation, session, err := wa.BeginRegistration(waUser, webauthn.WithExclusions(exclude))
++	if err != nil {
++		log.Printf("webauthn begin registration: %v", err)
++		failJSON(w, http.StatusBadRequest, "通行密钥初始化失败")
++		return
++	}
++	flowID := putWAFlow("register", user.ID, session)
++	okJSON(w, map[string]any{"flow_id": flowID, "publicKey": creation.Response})
++}
++
++// adminWebAuthnRegisterVerify 完成绑定（需要已登录 + CSRF）。
++func (s *Server) adminWebAuthnRegisterVerify(w http.ResponseWriter, r *http.Request) {
++	in, ok := parseWAVerify(w, r)
++	if !ok {
++		return
++	}
++	user, err := s.DB.User()
++	if err != nil {
++		failJSON(w, http.StatusInternalServerError, "账号读取失败")
++		return
++	}
++	wa, _, err := s.webauthnRelyingParty(r)
++	if err != nil {
++		failJSON(w, http.StatusBadRequest, err.Error())
++		return
++	}
++	waUser, err := s.waLoadUser(user)
++	if err != nil {
++		failJSON(w, http.StatusInternalServerError, "凭据读取失败")
++		return
++	}
++	session, ok := takeWAFlow(in.FlowID, "register", user.ID)
++	if !ok {
++		failJSON(w, http.StatusBadRequest, "注册会话已过期，请重试")
++		return
++	}
++	cred, err := wa.FinishRegistration(waUser, session, waCredentialRequest(r, in.Credential))
++	if err != nil {
++		log.Printf("webauthn finish registration: %v", err)
++		failJSON(w, http.StatusBadRequest, "通行密钥校验失败")
++		return
++	}
++	credJSON, err := json.Marshal(cred)
++	if err != nil {
++		failJSON(w, http.StatusInternalServerError, "保存失败")
++		return
++	}
++	id := base64.RawURLEncoding.EncodeToString(cred.ID)
++	name := strings.TrimSpace(in.Name)
++	if name == "" {
++		name = "通行密钥"
++	}
++	if len([]rune(name)) > 40 {
++		name = string([]rune(name)[:40])
++	}
++	rec := &store.WebAuthnCredential{ID: id, UserID: user.ID, Name: name, CredentialJSON: string(credJSON)}
++	if err := s.DB.SaveWebAuthnCredential(rec); err != nil {
++		failJSON(w, http.StatusInternalServerError, "保存失败")
++		return
++	}
++	s.DB.AddAudit(user.Username, "webauthn_register", "user", user.ID, "添加通行密钥："+name, clientIP(r))
++	okJSON(w, map[string]any{"id": id, "name": name, "message": "通行密钥已添加"})
++}
++
++// adminWebAuthnLoginOptions 开始通行密钥登录（公开，限流 + 来源校验）。
++func (s *Server) adminWebAuthnLoginOptions(w http.ResponseWriter, r *http.Request) {
++	if !sameOrigin(r) {
++		failJSON(w, http.StatusForbidden, "来源校验失败")
++		return
++	}
++	if !s.DB.RateAllow("wa_login", clientIP(r), 30, time.Minute) {
++		failJSON(w, http.StatusTooManyRequests, "请求太频繁")
++		return
++	}
++	wa, _, err := s.webauthnRelyingParty(r)
++	if err != nil {
++		failJSON(w, http.StatusBadRequest, err.Error())
++		return
++	}
++	user, err := s.DB.User()
++	if err != nil {
++		failJSON(w, http.StatusInternalServerError, "管理员账号未初始化")
++		return
++	}
++	waUser, err := s.waLoadUser(user)
++	if err != nil {
++		failJSON(w, http.StatusInternalServerError, "凭据读取失败")
++		return
++	}
++	if len(waUser.credentials) == 0 {
++		failJSON(w, http.StatusBadRequest, "尚未绑定通行密钥，请先登录后添加")
++		return
++	}
++	assertion, session, err := wa.BeginLogin(waUser)
++	if err != nil {
++		log.Printf("webauthn begin login: %v", err)
++		failJSON(w, http.StatusBadRequest, "通行密钥初始化失败")
++		return
++	}
++	flowID := putWAFlow("login", user.ID, session)
++	okJSON(w, map[string]any{"flow_id": flowID, "publicKey": assertion.Response})
++}
++
++// adminWebAuthnLoginVerify 完成通行密钥登录并签发与原登录相同的会话。
++func (s *Server) adminWebAuthnLoginVerify(w http.ResponseWriter, r *http.Request) {
++	if !sameOrigin(r) {
++		failJSON(w, http.StatusForbidden, "来源校验失败")
++		return
++	}
++	if !s.DB.RateAllow("wa_login", clientIP(r), 30, time.Minute) {
++		failJSON(w, http.StatusTooManyRequests, "请求太频繁")
++		return
++	}
++	cfg := s.cfg(r)
++	ip := clientIP(r)
++	now := float64(time.Now().Unix())
++	if attempt := s.DB.LoginAttempt(ip); attempt.LockedUntil > now {
++		wait := int(attempt.LockedUntil - now)
++		failJSON(w, http.StatusTooManyRequests, fmt.Sprintf("尝试次数过多，请 %d 秒后再试", wait))
++		return
++	}
++	in, ok := parseWAVerify(w, r)
++	if !ok {
++		return
++	}
++	user, err := s.DB.User()
++	if err != nil {
++		failJSON(w, http.StatusInternalServerError, "管理员账号未初始化")
++		return
++	}
++	wa, _, err := s.webauthnRelyingParty(r)
++	if err != nil {
++		failJSON(w, http.StatusBadRequest, err.Error())
++		return
++	}
++	waUser, err := s.waLoadUser(user)
++	if err != nil {
++		failJSON(w, http.StatusInternalServerError, "凭据读取失败")
++		return
++	}
++	session, ok := takeWAFlow(in.FlowID, "login", user.ID)
++	if !ok {
++		failJSON(w, http.StatusBadRequest, "登录会话已过期，请重试")
++		return
++	}
++	cred, err := wa.FinishLogin(waUser, session, waCredentialRequest(r, in.Credential))
++	if err != nil {
++		log.Printf("webauthn finish login: %v", err)
++		maxFails := setting.Int(cfg, "login_max_fails", 5)
++		lockMin := setting.Int(cfg, "login_lock_minutes", 5)
++		s.DB.RecordLoginFail(ip, maxFails, time.Duration(lockMin)*time.Minute)
++		s.DB.AddAudit("system", "webauthn_login_fail", "user", user.ID, "通行密钥登录失败", ip)
++		s.Bark.NotifyEvent("login_fail", "登录失败", fmt.Sprintf("IP %s 通行密钥校验失败", ip), "", 0)
++		failJSON(w, http.StatusUnauthorized, "通行密钥校验失败")
++		return
++	}
++	id := base64.RawURLEncoding.EncodeToString(cred.ID)
++	if credJSON, err := json.Marshal(cred); err == nil {
++		_ = s.DB.UpdateWebAuthnCredential(id, string(credJSON), store.Now())
++	}
++	token := auth.RandomToken(32)
++	csrf := auth.RandomToken(16)
++	days := setting.Int(cfg, "session_days", 7)
++	if days <= 0 {
++		days = 7
++	}
++	sess := &store.Session{
++		Token: util.HashString(token), UserID: user.ID, CSRF: csrf, IP: ip, UserAgent: r.UserAgent(),
++		CreatedAt: store.Now(), ExpiresAt: time.Now().AddDate(0, 0, days).Format("2006-01-02 15:04:05"),
++	}
++	if err := s.DB.CreateSession(sess); err != nil {
++		failJSON(w, http.StatusInternalServerError, "会话创建失败")
++		return
++	}
++	s.DB.ResetLoginFail(ip)
++	s.setSessionCookie(w, r, token, days)
++	s.DB.AddAudit(user.Username, "login_webauthn", "user", user.ID, "通行密钥登录成功", ip)
++	s.Bark.NotifyEvent("login", "后台登录", fmt.Sprintf("IP %s 使用通行密钥登录成功", ip), "", 0)
++	okJSON(w, map[string]any{"csrf": csrf, "username": user.Username})
++}
++
++// adminWebAuthnCredentials 列出已绑定的通行密钥（不返回公钥等敏感数据）。
++func (s *Server) adminWebAuthnCredentials(w http.ResponseWriter, r *http.Request) {
++	user, err := s.DB.User()
++	if err != nil {
++		failJSON(w, http.StatusInternalServerError, "账号读取失败")
++		return
++	}
++	records, err := s.DB.WebAuthnCredentials(user.ID)
++	if err != nil {
++		failJSON(w, http.StatusInternalServerError, "读取失败")
++		return
++	}
++	items := make([]map[string]any, 0, len(records))
++	for _, rec := range records {
++		items = append(items, map[string]any{
++			"id": rec.ID, "name": rec.Name, "created_at": rec.CreatedAt, "last_used_at": rec.LastUsedAt,
++		})
++	}
++	okJSON(w, map[string]any{"items": items})
++}
++
++// adminWebAuthnCredentialDelete 删除一条已绑定的通行密钥。
++func (s *Server) adminWebAuthnCredentialDelete(w http.ResponseWriter, r *http.Request) {
++	id := strings.TrimSpace(r.PathValue("id"))
++	if id == "" {
++		failJSON(w, http.StatusBadRequest, "参数错误")
++		return
++	}
++	user, err := s.DB.User()
++	if err != nil {
++		failJSON(w, http.StatusInternalServerError, "账号读取失败")
++		return
++	}
++	if err := s.DB.DeleteWebAuthnCredential(id, user.ID); err != nil {
++		failJSON(w, http.StatusNotFound, "通行密钥不存在")
++		return
++	}
++	s.DB.AddAudit(user.Username, "webauthn_delete", "user", user.ID, "删除通行密钥", clientIP(r))
++	okJSON(w, nil)
++}
++
++// appleAppSiteAssociation 供 iOS 关联域名校验（通行密钥 / Universal Links）。
++// 通过环境变量 BLOG_APPLE_APP_ID=TEAMID.bundle.id（多个用逗号分隔）配置。
++func (s *Server) appleAppSiteAssociation(w http.ResponseWriter, r *http.Request) {
++	raw := strings.TrimSpace(os.Getenv("BLOG_APPLE_APP_ID"))
++	apps := []string{}
++	for _, part := range strings.Split(raw, ",") {
++		if v := strings.TrimSpace(part); v != "" {
++			apps = append(apps, v)
++		}
++	}
++	if len(apps) == 0 {
++		http.NotFound(w, r)
++		return
++	}
++	w.Header().Set("Content-Type", "application/json")
++	w.Header().Set("Cache-Control", "public, max-age=300")
++	_ = json.NewEncoder(w).Encode(map[string]any{
++		"webcredentials": map[string]any{"apps": apps},
++	})
++}
+diff --git a/internal/web/server.go b/internal/web/server.go
+index 0b2c9c5..8adc7e2 100644
+--- a/internal/web/server.go
++++ b/internal/web/server.go
+@@ -225,6 +225,13 @@ func (s *Server) Handler() http.Handler {
+ 	mux.HandleFunc("GET "+base+"/api/cache/stats", s.requireAuth(s.adminCacheStats))
+ 	mux.HandleFunc("POST "+base+"/api/cache/clear", s.requireAuth(s.adminCacheClear))
+ 	mux.HandleFunc("POST "+base+"/api/preview", s.requireAuth(s.adminPreview))
++	mux.HandleFunc("GET "+base+"/api/webauthn/status", s.adminWebAuthnStatus)
++	mux.HandleFunc("POST "+base+"/api/webauthn/login/options", s.adminWebAuthnLoginOptions)
++	mux.HandleFunc("POST "+base+"/api/webauthn/login/verify", s.adminWebAuthnLoginVerify)
++	mux.HandleFunc("POST "+base+"/api/webauthn/register/options", s.requireAuth(s.adminWebAuthnRegisterOptions))
++	mux.HandleFunc("POST "+base+"/api/webauthn/register/verify", s.requireAuth(s.adminWebAuthnRegisterVerify))
++	mux.HandleFunc("GET "+base+"/api/webauthn/credentials", s.requireAuth(s.adminWebAuthnCredentials))
++	mux.HandleFunc("DELETE "+base+"/api/webauthn/credentials/{id}", s.requireAuth(s.adminWebAuthnCredentialDelete))
+ 	mux.HandleFunc("GET "+base+"/api/security", s.requireAuth(s.adminSecurity))
+ 	mux.HandleFunc("POST "+base+"/api/security/password", s.requireAuth(s.adminPassword))
+ 	mux.HandleFunc("POST "+base+"/api/security/username", s.requireAuth(s.adminUsername))
+@@ -234,6 +241,7 @@ func (s *Server) Handler() http.Handler {
+ 	mux.HandleFunc("POST "+base+"/api/security/recovery", s.requireAuth(s.adminRecovery))
+ 
+ 	// 兜底
++	mux.HandleFunc("GET /.well-known/apple-app-site-association", s.appleAppSiteAssociation)
+ 	mux.HandleFunc("GET /healthz", s.healthz)
+ 	mux.HandleFunc("/", s.notFound)
+ 
