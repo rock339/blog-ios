@@ -29,7 +29,26 @@
 		E23E55D5DF7D615AE2C1908B /* SettingGroupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91C1BED408260D58DD03262A /* SettingGroupView.swift */; };
 		DCBB292F6F78F1BC7104F980 /* AccountView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12C3C5B099B2EFD8F3CDB9C1 /* AccountView.swift */; };
 		77B98D2AEC64B380BACC6431 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CF5152614A7C413DBD80786D /* Assets.xcassets */; };
+		86E87704DFE456F4E18E0547 /* BlogDeskTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74035A575172572C78906BE6 /* BlogDeskTests.swift */; };
+		00D04E7977104BE31A37209F /* BlogDeskUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 510696706740AB2A1833A124 /* BlogDeskUITests.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A810AC79EB7E43B5941184E1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CA4E66DC7543FD1DCFAE6407 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A2B947B6DA457E20570D1ECE;
+			remoteInfo = BlogDesk;
+		};
+		2A27EF4C371A92893A1F0913 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CA4E66DC7543FD1DCFAE6407 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A2B947B6DA457E20570D1ECE;
+			remoteInfo = BlogDesk;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		CDD9E2C95A289253092C49D0 /* BlogDeskApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlogDeskApp.swift; sourceTree = "<group>"; };
@@ -57,10 +76,28 @@
 		737F67653374CCDBB8E3B7DC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		7009DD4939A9C3BB67B7569A /* BlogDesk.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = BlogDesk.entitlements; sourceTree = "<group>"; };
 		67FA4AC4F9C1188A139BAFEC /* BlogDesk.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BlogDesk.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		74035A575172572C78906BE6 /* BlogDeskTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlogDeskTests.swift; sourceTree = "<group>"; };
+		510696706740AB2A1833A124 /* BlogDeskUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlogDeskUITests.swift; sourceTree = "<group>"; };
+		750408C94B8012868503AC35 /* BlogDeskTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BlogDeskTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		7217F7D5A07D52901F05F8EF /* BlogDeskUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BlogDeskUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		13078E741BD2FAC255E662B1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A334EA990AF022D393DC0578 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FD037460DD7EB597A52DD5B4 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -74,6 +111,8 @@
 			isa = PBXGroup;
 			children = (
 				5BC15F2339F2C03E0BF9268D /* BlogDesk */,
+				457877F07FA88BE237AFA18E /* BlogDeskTests */,
+				0DC1E7642D8CB5335BD0ABD1 /* BlogDeskUITests */,
 				52EC7620916F86ED0C6FE23C /* Products */,
 			);
 			sourceTree = "<group>";
@@ -82,6 +121,8 @@
 			isa = PBXGroup;
 			children = (
 				67FA4AC4F9C1188A139BAFEC /* BlogDesk.app */,
+				750408C94B8012868503AC35 /* BlogDeskTests.xctest */,
+				7217F7D5A07D52901F05F8EF /* BlogDeskUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -205,6 +246,22 @@
 			path = Resources;
 			sourceTree = "<group>";
 		};
+		457877F07FA88BE237AFA18E /* BlogDeskTests */ = {
+			isa = PBXGroup;
+			children = (
+				74035A575172572C78906BE6 /* BlogDeskTests.swift */,
+			);
+			path = BlogDeskTests;
+			sourceTree = "<group>";
+		};
+		0DC1E7642D8CB5335BD0ABD1 /* BlogDeskUITests */ = {
+			isa = PBXGroup;
+			children = (
+				510696706740AB2A1833A124 /* BlogDeskUITests.swift */,
+			);
+			path = BlogDeskUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -225,6 +282,42 @@
 			productReference = 67FA4AC4F9C1188A139BAFEC /* BlogDesk.app */;
 			productType = "com.apple.product-type.application";
 		};
+		8928ADFBE85030C710A8E4B3 /* BlogDeskTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 834C76DB80C20FFB6761A906 /* Build configuration list for PBXNativeTarget "BlogDeskTests" */;
+			buildPhases = (
+				FFA77C25CF18AB850615047C /* Sources */,
+				A334EA990AF022D393DC0578 /* Frameworks */,
+				35352233D0F5D420544683A1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F66E1ADA9B9EE0693BF20789 /* PBXTargetDependency */,
+			);
+			name = BlogDeskTests;
+			productName = BlogDeskTests;
+			productReference = 750408C94B8012868503AC35 /* BlogDeskTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		3826581034D81581298BCD3C /* BlogDeskUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 45BEC257DCB41525C6EF3387 /* Build configuration list for PBXNativeTarget "BlogDeskUITests" */;
+			buildPhases = (
+				3F56C3E7AAA081CEDE5EBA09 /* Sources */,
+				FD037460DD7EB597A52DD5B4 /* Frameworks */,
+				55A33A6FE8571B4957A4C667 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CB6D0E3A9B10232D8E52A415 /* PBXTargetDependency */,
+			);
+			name = BlogDeskUITests;
+			productName = BlogDeskUITests;
+			productReference = 7217F7D5A07D52901F05F8EF /* BlogDeskUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -237,6 +330,14 @@
 				TargetAttributes = {
 					A2B947B6DA457E20570D1ECE = {
 						CreatedOnToolsVersion = 15.0;
+					};
+					8928ADFBE85030C710A8E4B3 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = A2B947B6DA457E20570D1ECE;
+					};
+					3826581034D81581298BCD3C = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = A2B947B6DA457E20570D1ECE;
 					};
 				};
 			};
@@ -255,6 +356,8 @@
 			projectRoot = "";
 			targets = (
 				A2B947B6DA457E20570D1ECE /* BlogDesk */,
+				8928ADFBE85030C710A8E4B3 /* BlogDeskTests */,
+				3826581034D81581298BCD3C /* BlogDeskUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -265,6 +368,20 @@
 			buildActionMask = 2147483647;
 			files = (
 				77B98D2AEC64B380BACC6431 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		35352233D0F5D420544683A1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		55A33A6FE8571B4957A4C667 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -299,7 +416,36 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		FFA77C25CF18AB850615047C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				86E87704DFE456F4E18E0547 /* BlogDeskTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3F56C3E7AAA081CEDE5EBA09 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00D04E7977104BE31A37209F /* BlogDeskUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		F66E1ADA9B9EE0693BF20789 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A2B947B6DA457E20570D1ECE /* BlogDesk */;
+			targetProxy = A810AC79EB7E43B5941184E1 /* PBXContainerItemProxy */;
+		};
+		CB6D0E3A9B10232D8E52A415 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A2B947B6DA457E20570D1ECE /* BlogDesk */;
+			targetProxy = 2A27EF4C371A92893A1F0913 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		3616F69626E837278A46FB4B /* Debug */ = {
@@ -457,6 +603,96 @@
 			};
 			name = Release;
 		};
+		40CD334CBE67FB72D073A5C7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.blogdesk.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BlogDesk.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BlogDesk";
+			};
+			name = Debug;
+		};
+		ED06120B050FB1DE61698B8C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.blogdesk.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BlogDesk.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BlogDesk";
+			};
+			name = Release;
+		};
+		B185E7C29147B3E1C7A10786 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.blogdesk.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = BlogDesk;
+			};
+			name = Debug;
+		};
+		0237456CBEEECEC620D8F24A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.blogdesk.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = BlogDesk;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -474,6 +710,24 @@
 			buildConfigurations = (
 				329D53DBFEAB7FFC312EF27E /* Debug */,
 				11AA9E3D58B3721952895CD8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		834C76DB80C20FFB6761A906 /* Build configuration list for PBXNativeTarget "BlogDeskTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				40CD334CBE67FB72D073A5C7 /* Debug */,
+				ED06120B050FB1DE61698B8C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		45BEC257DCB41525C6EF3387 /* Build configuration list for PBXNativeTarget "BlogDeskUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B185E7C29147B3E1C7A10786 /* Debug */,
+				0237456CBEEECEC620D8F24A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

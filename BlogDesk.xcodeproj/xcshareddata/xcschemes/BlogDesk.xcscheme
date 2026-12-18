@@ -20,6 +20,34 @@
                ReferencedContainer = "container:BlogDesk.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "8928ADFBE85030C710A8E4B3"
+               BuildableName = "BlogDeskTests.xctest"
+               BlueprintName = "BlogDeskTests"
+               ReferencedContainer = "container:BlogDesk.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "3826581034D81581298BCD3C"
+               BuildableName = "BlogDeskUITests.xctest"
+               BlueprintName = "BlogDeskUITests"
+               ReferencedContainer = "container:BlogDesk.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -27,6 +55,37 @@
       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
       shouldUseLaunchSchemeArgsEnv = "YES">
+      <Testables>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "8928ADFBE85030C710A8E4B3"
+               BuildableName = "BlogDeskTests.xctest"
+               BlueprintName = "BlogDeskTests"
+               ReferencedContainer = "container:BlogDesk.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "3826581034D81581298BCD3C"
+               BuildableName = "BlogDeskUITests.xctest"
+               BlueprintName = "BlogDeskUITests"
+               ReferencedContainer = "container:BlogDesk.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+      </Testables>
+      <MacroExpansion>
+         <BuildableReference
+            BuildableIdentifier = "primary"
+            BlueprintIdentifier = "A2B947B6DA457E20570D1ECE"
+            BuildableName = "BlogDesk.app"
+            BlueprintName = "BlogDesk"
+            ReferencedContainer = "container:BlogDesk.xcodeproj">
+         </BuildableReference>
+      </MacroExpansion>
    </TestAction>
    <LaunchAction
       buildConfiguration = "Debug"
